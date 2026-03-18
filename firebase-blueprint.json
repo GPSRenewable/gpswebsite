@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "A service offered by GPS Renewable Energy Services",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "description"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A portfolio project",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string" }
+      },
+      "required": ["title", "description", "category"]
+    },
+    "BlogPost": {
+      "title": "Blog Post",
+      "description": "A blog post or insight article",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "author": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "isPublished": { "type": "boolean" }
+      },
+      "required": ["title", "slug", "content"]
+    },
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Global site settings and content",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "aboutText": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactAddress": { "type": "string" },
+        "linkedinUrl": { "type": "string" },
+        "facebookUrl": { "type": "string" },
+        "youtubeUrl": { "type": "string" }
+      }
+    },
+    "User": {
+      "title": "User",
+      "description": "Admin user profile",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "services": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "List of services"
+    },
+    "projects": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects"
+    },
+    "blogPosts": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Blog posts"
+    },
+    "settings": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site settings (usually a single document 'global')"
+    },
+    "users": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Admin users"
+    }
+  }
+}
